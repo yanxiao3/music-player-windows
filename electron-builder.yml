@@ -1,0 +1,37 @@
+appId: com.xiansheng.localmusic
+productName: 均“衡”音乐
+copyright: Copyright © 2026 先生
+electronVersion: 33.4.11
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.png
+  - package.json
+
+asarUnpack:
+  - node_modules/NeteaseCloudMusicApi/**/*
+
+npmRebuild: false
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: 均“衡”音乐-安装包-${version}.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 均“衡”音乐
+  uninstallDisplayName: 均“衡”音乐
+  deleteAppDataOnUninstall: false

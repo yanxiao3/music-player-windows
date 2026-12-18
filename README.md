@@ -28,15 +28,37 @@
 | 路径 | 内容 |
 | --- | --- |
 | `electron/` | Electron 主进程、preload 与各平台接口源码（未压缩 JavaScript） |
-| `dist/` | 渲染层的 Vite 构建产物 |
-| `build/icon.png` | 应用图标 |
-| `package.json` | 应用信息与依赖 |
+| `src/` | 渲染层 React 源码（由 2.6.27 上线构建产物逆向恢复，见下方“本地开发”） |
+| `dist/` | 渲染层 Vite 构建产物（`npm run build` 生成） |
+| `index.html`、`vite.config.js` | 渲染层入口与构建配置 |
+| `electron-builder.yml` | Windows 安装包打包配置 |
+| `build/` | 应用图标（png / ico） |
+| `package.json`、`package-lock.json` | 依赖与脚本 |
+| `recovery-provenance.json` | 逆向恢复时 Wakaru 给出的模块来源与范围 |
+
+## 本地开发
+
+需要 Node.js 20+（推荐 22/24，实测 Node 24.20.0）与 npm。
+
+```bash
+npm install          # 安装依赖（含 Electron 33.4.11）
+npm run build        # 用 Vite 构建渲染层到 dist/
+npm start            # 启动 Electron 桌面应用
+npm run dev          # 只启动 Vite 渲染层调试服务器（无 electronAPI）
+npm run package      # 构建并生成 Windows NSIS 安装包到 release/
+```
+
+- 渲染层入口：`src/main.jsx` → `src/index.css` 与 `src/App.jsx`。
+- `src/App.jsx` 是恢复出的界面代码；`src/h.js` / `src/g.js` 为 React DOM，`src/l.js` / `src/u.js` 为 React，`src/Ot.js` / `src/require_R.js` 为 JSX runtime——都是原单 chunk 里拆出的模块。
+- 改完源码后重新 `npm run build`，Electron 就会加载新的 `dist/index.html`。
+- 渲染层源码来自构建产物逆向恢复，**不是最初工程的原文件与原始变量名**；恢复过程、人工修正与限制见 [`RECOVERY.md`](RECOVERY.md)。
 
 ## 开发者信息
 
-- 内部构建版本：2.6.27；对应提交：`4349a20`。
-- `electron/` 为完整可读源码；`dist/` 为打包后的前端代码（界面 JSX 源工程未随这一版保留，因此以构建产物提供）。
-- 源码运行：需要 Node.js 20+ 与 Electron 33.4.11，安装 `package.json` 中的依赖后执行 `npx electron .`。
+- 对外版本：1.0；内部构建版本：2.6.27。
+- 1.0 安装包与 Release 对应提交：`d71aef7`；2.6.27 构建基线：`4349a20`。
+- `electron/` 为 2.6.27 主进程的完整可读源码。
+- `src/` 为逆向恢复的渲染层源码（Wakaru 1.18.0 拆包并还原 JSX 后整理），说明见 [`RECOVERY.md`](RECOVERY.md)。
 
 ## 许可
 

@@ -1,3 +1,4 @@
+// React 内部辅助模块（引入 u.js，由 m.js 使用）。逆向恢复自动生成。
 import { u } from "./u.js";
 let __wakaru_p_cache;
 export function p() {

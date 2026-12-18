@@ -1,3 +1,4 @@
+// React 核心实现（原 chunk 中的 react 包主体）。逆向恢复自动生成。
 let __wakaru_l_cache;
 export function l() {
   if (__wakaru_l_cache) {

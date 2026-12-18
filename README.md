@@ -53,6 +53,12 @@ npm run package      # 构建并生成 Windows NSIS 安装包到 release/
 - 改完源码后重新 `npm run build`，Electron 就会加载新的 `dist/index.html`。
 - 渲染层源码来自构建产物逆向恢复，**不是最初工程的原文件与原始变量名**；恢复过程、人工修正与限制见 [`RECOVERY.md`](RECOVERY.md)。
 
+## 代码说明与注释
+
+- `src/README.md` 列了每个渲染层文件的身份和行数；`src/App.jsx` 是界面代码的主体，搜索 **`// ==== [`** 有 39 个区块说明（界面外壳、扫码登录、正在播放、底栏、面板与弹窗等），文件头有来源和阅读顺序。
+- 原工程的注释和 source map 没留下来，不能逐行恢复原注释；现在的注释是恢复后补写的。React 运行时（`src/h.js` 等 9 个文件）只加了文件头；`electron/` 为原生可读源码并保留原业务注释；`electron-builder.yml`、`vite.config.js` 也有配置说明。
+- 人工修正与已知限制集中在 [`RECOVERY.md`](RECOVERY.md)。
+
 ## 开发者信息
 
 - 对外版本：1.0；内部构建版本：2.6.27。

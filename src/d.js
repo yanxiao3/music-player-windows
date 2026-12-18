@@ -1,3 +1,4 @@
+// ReactDOM 使用的内部辅助模块（由 f.js 引入）。逆向恢复自动生成，勿单独改写行为。
 let __wakaru_d_cache;
 export function d() {
   if (__wakaru_d_cache) {

@@ -1,3 +1,5 @@
+// ReactDOM 客户端运行时主体（约 1.7 万行）。逆向恢复自动生成。
+// 人工修正：原来误还原成 <select is={...}> 的分支已改回 document.createElement("select", { is })。
 import { f } from "./f.js";
 import { m } from "./m.js";
 import { u } from "./u.js";

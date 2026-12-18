@@ -1,3 +1,5 @@
+// ReactDOM 客户端入口（动态 import 包装）：g() 返回 ReactDOM 对象，Et = g()。由原构建的 react-dom/client 拆出。
+// 逆向恢复自动生成，通常不需要手改；不要与 node_modules/react-dom 混用。
 import { h } from "./h.js";
 let __wakaru_g_cache;
 export function g() {

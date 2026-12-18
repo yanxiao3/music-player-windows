@@ -1,3 +1,5 @@
+// JSX 运行时（jsx / jsxs / Fragment）。逆向恢复自动生成。
+// 人工修正：jsx(type, config, maybeKey) 的 config 预期是对象；原 classic 转换会传 null，故开头补了 if (n == null) n = {}。
 let __wakaru_Ot_cache;
 export function Ot() {
   if (__wakaru_Ot_cache) {

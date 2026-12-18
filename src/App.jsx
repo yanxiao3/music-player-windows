@@ -1,3 +1,25 @@
+/**
+ * 均“衡”音乐 · 渲染层应用代码（逆向恢复版，公开 1.0 / 内部构建 2.6.27）
+ * =====================================================================
+ * 来源：Wakaru 1.18.0 从 2.6.27 的 Vite 产物 dist/assets/index-B09jbcCt.js 还原。
+ * 这不是原工程的原文件：文件名、组件名和变量名（例如 PiComponent、let e）来自
+ * 拆分 / 还原工具；原注释和 source map 没有保留下来。下面这些中文说明是恢复后
+ * 为方便继续开发补写的。恢复方法、人工修正和已知限制见仓库根目录 RECOVERY.md。
+ *
+ * 阅读顺序：
+ *   1. 末尾的 PiComponent 是应用根组件（主状态、视图切换、播放队列）。
+ *   2. 开头的 E 是 React 命名空间，Et 是 ReactDOM 客户端，R 是 JSX runtime；
+ *      u()/g()/require_R() 分别来自 src/u.js、src/g.js、src/require_R.js。
+ *   3. 搜索下文的 “// ==== [” 可跳到各区块：界面外壳、平台视图、扫码登录、
+ *      正在播放、底部播放栏、面板与弹窗、视觉背景、账号面板等。
+ *   4. 文件开头约 1,500 行是 esbuild 模块辅助函数和 lucide 图标定义；到
+ *      “[界面外壳 · 侧边栏]” 才进入界面组件。
+ *   5. 最下面的 Et.createRoot(...).render(<PiComponent />) 是挂载点。
+ *
+ * 修改约定：恢复后的文字、className 与交互是已验收基线；除非明确要求，不要顺手
+ * 改文案或样式。改完先 npm run build，再 npm start 检查；完整重建/打包用
+ * npm run package。hooks 来自 bundle 内拆出的 React，请勿换成 npm 的 React 实例。
+ */
 import { g } from "./g.js";
 import { require_R } from "./require_R.js";
 import { u } from "./u.js";
@@ -239,6 +261,7 @@ const T = (rest) => {
   }
   return false;
 };
+// ==== [运行时] E = React 命名空间（来自 bundle 内拆出的 React 核心 u()）；全文用 E.useState 等 hooks。 ====
 const E = c(u(), 1);
 const DContext = E.createContext({});
 const useTe = () => E.useContext(DContext);
@@ -1558,9 +1581,12 @@ const wt = {
 };
 wt.node;
 const Tt = k(wt);
+// ==== [运行时] Et = ReactDOM 客户端（用于文件末尾的 createRoot）。 ====
 const Et = g();
 const href = new URL(`./assets/app-icon.png`, import.meta.url).href;
+// ==== [运行时] R = JSX runtime（jsx / jsxs），不是 npm React 的另一个实例。 ====
 const R = require_R();
+// ==== [界面外壳 · 侧边栏] 左侧栏：顶部应用名、本地音乐/账号音乐切换、收起按钮；children 为侧栏内容。 ====
 function Kt1Component({ mode, onModeChange, onCollapse, children }) {
   let i = (e) =>
     `flex-1 truncate rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors ${e ? `bg-white/12 text-white shadow-sm` : `text-white/45 hover:bg-white/[0.06] hover:text-white/80`}`;
@@ -1607,6 +1633,7 @@ function Kt1Component({ mode, onModeChange, onCollapse, children }) {
     </aside>
   );
 }
+// ==== [基础组件 · 媒体图] 按 url / videoUrl 渲染封面或静音视频缩略图；加载失败会回退。 ====
 function AtComponent({
   url,
   videoUrl = null,
@@ -1709,6 +1736,7 @@ function Mt(e) {
   }
   return `${Math.max(1, Math.round(t / 60))} 分钟`;
 }
+// ==== [基础组件 · 播放指示] 三根跳动条（playing 控制动画播放/暂停）。 ====
 function NtComponent({ playing }) {
   return (
     <span className={`flex h-4 items-end gap-[2.5px]`} aria-hidden={`true`}>
@@ -1829,6 +1857,7 @@ const Pt = E.memo(function ({
     </div>
   );
 });
+// ==== [基础组件 · 虚拟列表] 按 itemHeight 的虚拟滚动列表；支持 scrollToIndex 与 onScrollNearEnd。 ====
 function FtComponent({
   items,
   itemHeight,
@@ -2221,6 +2250,7 @@ function Yt(e, t) {
   }
   return n;
 }
+// ==== [数据 · 本地歌单] 本地歌单 hook：读写 localStorage 的 localPlaylists，返回 playlists 与 createPlaylist 等 API。 ====
 function useXt() {
   let [e, setE] = E.useState(() => {
     let e = Lt(`localPlaylists`, []);
@@ -2622,6 +2652,7 @@ const an = [
     label: `歌单`,
   },
 ];
+// ==== [视图 · 本地音乐] 本地曲库列表、搜索与歌单栏视图。 ====
 function On1Component({
   library,
   localPlaylists,
@@ -3080,6 +3111,7 @@ const sn = [
   },
 ];
 const cn = 60;
+// ==== [状态组件] 通用的「加载中 / 加载失败 / 重试 / 空」状态行。 ====
 function Ln1Component({ state, error, emptyText, onRetry }) {
   if (state === `loading`) {
     return (
@@ -3163,6 +3195,7 @@ function Dn1Component({ open, onToggle, icon, title, count, busy }) {
     </button>
   );
 }
+// ==== [视图 · 平台音乐] 已登录平台（网易云 / QQ / 汽水）的「我的音乐」视图。 ====
 function Fn1Component({
   acct,
   view,
@@ -3627,6 +3660,7 @@ const pn = [
     name: `多源歌单`,
   },
 ];
+// ==== [组件 · 来源切换] 多源歌单 / 网易云 / QQ / 汽水的分段切换条。 ====
 function Mn1Component({ provider, onChange, logged }) {
   return (
     <div className={`px-4 pb-2 pt-3`}>
@@ -3698,6 +3732,7 @@ function Gn1Component({ coverUrl, title, subtitle, active, onClick }) {
     </button>
   );
 }
+// ==== [状态组件] 平台列表的「加载中 / 加载失败 / 重试」状态。 ====
 function NComponent({ state, error, onRetry, emptyText }) {
   if (state === `loading` || state === `idle`) {
     return (
@@ -3731,6 +3766,7 @@ function NComponent({ state, error, onRetry, emptyText }) {
   }
   return <div className={`px-3 py-2.5 text-xs text-white/30`}>{emptyText}</div>;
 }
+// ==== [视图 · 平台歌单] 平台「我喜欢的音乐」与歌单列表。 ====
 function Vn1Component({
   provider,
   account,
@@ -3911,6 +3947,7 @@ const yn = {
   },
 };
 const bn = window.electronAPI ? window.electronAPI.providers : null;
+// ==== [弹窗 · 平台扫码登录] QQ 音乐 / 汽水音乐通用扫码登录弹窗；调用 providers.qrKey / qrCreate / qrCheck。 ====
 function Xn1Component({ provider, open, onClose, onSuccess }) {
   let [i, setI] = E.useState(0);
   let [o, setO] = E.useState(`loading`);
@@ -4133,6 +4170,7 @@ function Cn(e) {
   }
   return t.join(` / `);
 }
+// ==== [视图 · 多源歌单] 本地与在线混合的歌单页：搜索、新建、打开、更多操作。 ====
 function Wn1Component({
   localPlaylists,
   libraryIndex,
@@ -4348,6 +4386,7 @@ const Dn = [
     image: href_2,
   },
 ];
+// ==== [弹窗 · 支持作者] 「支持我」打赏弹窗：微信 / 支付宝收款码。 ====
 function OnComponent({ open, onClose }) {
   E.useEffect(() => {
     if (!open) {
@@ -4435,6 +4474,7 @@ function OnComponent({ open, onClose }) {
   }
   return null;
 }
+// ==== [视图 · 集合详情] 歌单 / 专辑 / 歌手 / 播客的曲目详情页（返回、重试、播放、更多）。 ====
 function Kn1Component({
   collection,
   tracks,
@@ -4902,6 +4942,7 @@ function hengAnimateCenter(before) {
     }
   }
 }
+// ==== [视图 · 正在播放] 全屏播放页：封面手势、normal/cover 模式、歌词与动效。 ====
 function LnComponent({
   player,
   hasLocal,
@@ -5612,6 +5653,7 @@ function LnComponent({
     </div>
   );
 }
+// ==== [基础组件 · 滑块] 进度 / 音量共用的可拖动滑块，支持键盘。 ====
 function RnComponent({
   value = 0,
   max = 1,
@@ -6047,6 +6089,7 @@ const nr = {
     Icon: rt,
   },
 };
+// ==== [底部播放栏] 播放与切歌、进度、音量、音质菜单、队列 / 播放列表开关。 ====
 function Rr1Component({
   player,
   queueOpen,
@@ -6380,6 +6423,7 @@ function Rr1Component({
     </div>
   );
 }
+// ==== [弹窗 · 添加到歌单] 把当前歌曲固定加入多源歌单；可新建 / 删除歌单。 ====
 function HengAddToPlaylistPanel({
   open,
   onClose,
@@ -6575,6 +6619,7 @@ function HengAddToPlaylistPanel({
   }
   return null;
 }
+// ==== [面板 · 播放队列] 右侧播放队列：点播、移除、清空。 ====
 function Ir1Component({
   open,
   onClose,
@@ -7582,6 +7627,7 @@ function Ir(e) {
     })),
   };
 }
+// ==== [视觉 · 静态背景] 正在播放详情页使用的静态封面模糊背景。 ====
 function LrComponent({ coverUrl }) {
   return (
     <div
@@ -7661,6 +7707,7 @@ function Ur(e) {
   e.deleteProgram(r);
   return null;
 }
+// ==== [视觉 · 取色背景] 按歌曲 palette 生成的径向渐变。 ====
 function WrComponent({ palette }) {
   return (
     <div
@@ -7673,6 +7720,7 @@ function WrComponent({ palette }) {
     />
   );
 }
+// ==== [视觉 · 流体背景] WebGL / Canvas 取色流体实现；初始化失败会回退。 ====
 function GrComponent({ palette: palette_1, videoRef }) {
   let canvasRef = E.useRef(null);
   let paletteRef = E.useRef(palette_1);
@@ -8273,6 +8321,7 @@ function PaintflowLoop({
     </div>
   );
 }
+// ==== [视觉 · 背景选择] detail 时用静态封面背景，否则用 PaintflowLoop 流体；flowing 控制运行。 ====
 function KrComponent({
   coverUrl = null,
   flowing = false,
@@ -8297,6 +8346,7 @@ const Jr = {
   success: `text-emerald-300`,
   error: `text-rose-300`,
 };
+// ==== [全局提示] Toast 容器：接收主进程通知并自动消失。 ====
 function YrComponent() {
   let [e, setE] = E.useState([]);
   let nRef = E.useRef(new Map());
@@ -8353,6 +8403,7 @@ function YrComponent() {
     </div>
   );
 }
+// ==== [基础组件 · 浮层菜单] 右键 / 更多操作的浮动菜单，自动定位防溢出。 ====
 function XrComponent({ menu, onClose }) {
   let nRef = E.useRef(null);
   let [r, setR] = E.useState({
@@ -8473,6 +8524,7 @@ function XrComponent({ menu, onClose }) {
   }
   return null;
 }
+// ==== [弹窗 · 确认操作] 通用确认对话框，支持 danger 样式。 ====
 function ZrComponent({
   open,
   title = `确认操作`,
@@ -8562,6 +8614,7 @@ function ZrComponent({
   }
   return null;
 }
+// ==== [弹窗 · 文本输入] 通用输入对话框（例如新建 / 重命名歌单）。 ====
 function QrComponent({
   open,
   title = `请输入`,
@@ -8673,6 +8726,7 @@ function QrComponent({
   return null;
 }
 const $r = window.electronAPI ? window.electronAPI.netease : null;
+// ==== [组件 · 网易云扫码] 网易云二维码登录组件：轮询 electronAPI.netease 的二维码状态。 ====
 function Ei1Component({ active = true, onSuccess, compact = false }) {
   let [r, setR] = E.useState(`loading`);
   let [a, setA] = E.useState(null);
@@ -8875,6 +8929,7 @@ function Ei1Component({ active = true, onSuccess, compact = false }) {
     </div>
   );
 }
+// ==== [弹窗 · 网易云登录] 网易云音乐扫码登录弹窗，内嵌 Ei1Component。 ====
 function Ti1Component({ open, onClose, onSuccess }) {
   let rRef = E.useRef(false);
   let iRef = E.useRef(onClose);
@@ -9038,6 +9093,7 @@ function Oi1Component({ label, bg: background }) {
     </div>
   );
 }
+// ==== [弹窗 · 账号面板] 顶部「已登录 N 个平台」面板：查看 / 登录 / 退出 / 刷新各平台账号。 ====
 function Si1Component({
   acct,
   providers,
@@ -9325,6 +9381,7 @@ function Si1Component({
     </div>
   );
 }
+// ==== [菜单 · 导入歌曲] 「导入歌曲」下拉菜单：导入文件 / 文件夹、替换曲库、扫描中状态。 ====
 function Ci1Component({
   onPickFiles,
   onPickFolder,
@@ -9422,6 +9479,7 @@ function Ci1Component({
     </div>
   );
 }
+// ==== [桥接] preload 通过 contextBridge 暴露的 window.electronAPI（IPC 到主进程）；下面是各平台引用。 ====
 const window_electronAPI = window.electronAPI;
 function useUi() {
   let [e, setE] = E.useState([]);
@@ -11209,6 +11267,7 @@ function Ni(e) {
     y: 120,
   };
 }
+// ==== [根组件] PiComponent：应用入口，管理本地曲库、平台账号、当前播放、队列、视图和全局弹窗。 ====
 function PiComponent() {
   let e = E.useMemo(() => {
     let e = Lt(`ui`, {});
@@ -12371,4 +12430,5 @@ function PiComponent() {
     </div>
   );
 }
+// ==== [挂载] 把根组件挂到 index.html 的 #root。 ====
 Et.createRoot(document.getElementById(`root`)).render(<PiComponent />);

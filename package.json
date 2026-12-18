@@ -1,0 +1,20 @@
+{
+  "name": "local-music-player",
+  "productName": "均“衡”音乐",
+  "version": "2.6.27",
+  "private": true,
+  "description": "均“衡”音乐 · 本地曲库 + 网易云 / QQ音乐 / 汽水音乐账号",
+  "author": "先生",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "dependencies": {
+    "@yakult-green-tea/qq-music-api": "3.3.9",
+    "lucide-react": "^1.92.0",
+    "music-metadata": "^13.5.1",
+    "NeteaseCloudMusicApi": "^4.34.1",
+    "qishui-music-api": "0.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

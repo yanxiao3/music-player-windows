@@ -1,8 +1,12 @@
-# 均“衡”音乐
+# 均“衡”音乐 1.0
 
 本地音乐播放器 · Windows 桌面版（Electron + React）
 
-一个以本地曲库为主、可同时登录网易云音乐 / QQ 音乐 / 汽水音乐的 Windows 桌面播放器。本仓库对应 **v2.6.27 稳定版**。
+**[⬇️ 下载 均“衡”音乐 1.0 安装包（Windows 10 / 11 x64）](https://github.com/yanxiao3/music-player-windows/releases/download/v1.0/Junheng-Music-1.0-Setup.exe)**
+
+下载后双击安装即可；也可以在 [Releases](https://github.com/yanxiao3/music-player-windows/releases) 页面查看发布说明。
+
+一个以本地曲库为主、可同时登录网易云音乐 / QQ 音乐 / 汽水音乐的 Windows 桌面播放器。
 
 ## 功能
 
@@ -15,20 +19,24 @@
 
 ## 下载
 
-到 GitHub Releases 下载 `均“衡”音乐-安装包-2.6.27.exe`（Windows 10/11 x64），双击安装即可。
+- **[均“衡”音乐 1.0 安装包（Windows 10 / 11 x64）](https://github.com/yanxiao3/music-player-windows/releases/download/v1.0/Junheng-Music-1.0-Setup.exe)**
+- 文件名：`Junheng-Music-1.0-Setup.exe`，约 96.4 MB。
+- 下载后双击安装，按向导完成即可。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 | --- | --- |
 | `electron/` | Electron 主进程、preload 与各平台接口源码（未压缩 JavaScript） |
-| `dist/` | 渲染层的 Vite 构建产物（2.6.27） |
+| `dist/` | 渲染层的 Vite 构建产物 |
 | `build/icon.png` | 应用图标 |
 | `package.json` | 应用信息与依赖 |
 
-说明：本仓库是 2.6.27 稳定版的发布源码快照。`electron/` 为完整可读源码；`dist/` 为打包后的前端代码（界面 JSX 源工程未随这一版保留，因此以构建产物提供）。
+## 开发者信息
 
-源码运行：需要 Node.js 20+ 与 Electron 33.4.11，安装 `package.json` 中的依赖后执行 `npx electron .`。
+- 内部构建版本：2.6.27；对应提交：`4349a20`。
+- `electron/` 为完整可读源码；`dist/` 为打包后的前端代码（界面 JSX 源工程未随这一版保留，因此以构建产物提供）。
+- 源码运行：需要 Node.js 20+ 与 Electron 33.4.11，安装 `package.json` 中的依赖后执行 `npx electron .`。
 
 ## 许可
 
